@@ -235,8 +235,8 @@ github.com/openshift/assisted-service/models v0.0.0-20260709161602-ad9783f44c2b 
 github.com/openshift/assisted-service/models v0.0.0-20260709161602-ad9783f44c2b/go.mod h1:kdw0RId9rv+0GQbMGCDu4xSDRPOBFI64VTm5SGsORUI=
 github.com/openshift/custom-resource-status v1.1.3-0.20220503160415-f2fdb4999d87 h1:cHyxR+Y8rAMT6m1jQCaYGRwikqahI0OjjUDhFNf3ySQ=
 github.com/openshift/custom-resource-status v1.1.3-0.20220503160415-f2fdb4999d87/go.mod h1:DB/Mf2oTeiAmVVX1gN+NEqweonAPY0TKUwADizj8+ZA=
-github.com/openshift/hive/apis v0.0.0-20261109202205-5fdda9c46bb9 h1:GZwyOYRNapH/nrV1h8fBvIPyOquEyLIiZBj8fl2f6MY=
-github.com/openshift/hive/apis v0.0.0-20261109202205-5fdda9c46bb9/go.mod h1:8q/594NaHI80tncUThisStdtjr72r1t3zJunLUd3Jcs=
+github.com/openshift/hive/apis v0.0.0-20261125050545-06eabadcaa11 h1:nywgosqAgrrkcaG1t0ECwj7svK/KLfh70lhwUk/qOmU=
+github.com/openshift/hive/apis v0.0.0-20261125050545-06eabadcaa11/go.mod h1:8q/594NaHI80tncUThisStdtjr72r1t3zJunLUd3Jcs=
 github.com/openshift/installer v1.5.0-rc-2 h1:12DkkanrXZdY0rFJguNfJMe0WiPHL4M/K3C0kTKcrcg=
 github.com/openshift/installer v1.5.0-rc-2/go.mod h1:H7Oe6NtBBnIUhuv5mwPW0eXsuP3H7lRE7YxIgqAfpO4=
 github.com/pkg/errors v0.9.1 h1:FEBLx1zS214owpjy7qsBeixbURkuhQAwrK5UwLGTwt4=
