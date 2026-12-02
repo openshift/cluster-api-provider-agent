@@ -6,7 +6,7 @@ COPY . .
 # Build
 RUN CGO_ENABLED=1 go build -a -o manager main.go
 
-FROM registry.redhat.io/rhel9-2-els/rhel:9.2
+FROM registry.redhat.io/rhel9-2-els/rhel:9.2-1796171580@sha256:325f108a86774c110f8dfdaa26ca7c8aa2d2f1e5ae9ed59b9febc1aef79aa7e0
 
 ARG version=2.9
 
