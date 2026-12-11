@@ -1,6 +1,6 @@
 module github.com/openshift/cluster-api-provider-agent/api
 
-go 1.25.7
+go 1.26.0
 
 require (
 	github.com/openshift/api v0.0.0-20240830023148-b7d0481c9094
@@ -41,8 +41,8 @@ require (
 	github.com/x448/float16 v0.8.4 // indirect
 	go.yaml.in/yaml/v2 v2.4.3 // indirect
 	go.yaml.in/yaml/v3 v3.0.4 // indirect
-	golang.org/x/net v0.56.0 // indirect
-	golang.org/x/text v0.39.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
+	golang.org/x/text v0.44.0 // indirect
 	google.golang.org/protobuf v1.36.10 // indirect
 	gopkg.in/inf.v0 v0.9.1 // indirect
 	k8s.io/api v0.34.2 // indirect
