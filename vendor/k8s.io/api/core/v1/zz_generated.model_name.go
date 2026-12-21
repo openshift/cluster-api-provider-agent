@@ -92,6 +92,11 @@ func (in CephFSVolumeSource) OpenAPIModelName() string {
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
+func (in CgroupOptions) OpenAPIModelName() string {
+	return "io.k8s.api.core.v1.CgroupOptions"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
 func (in CinderPersistentVolumeSource) OpenAPIModelName() string {
 	return "io.k8s.api.core.v1.CinderPersistentVolumeSource"
 }
@@ -327,8 +332,18 @@ func (in EventSource) OpenAPIModelName() string {
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
+func (in EvictionResponder) OpenAPIModelName() string {
+	return "io.k8s.api.core.v1.EvictionResponder"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
 func (in ExecAction) OpenAPIModelName() string {
 	return "io.k8s.api.core.v1.ExecAction"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in ExtraNodeAllocatableResource) OpenAPIModelName() string {
+	return "io.k8s.api.core.v1.ExtraNodeAllocatableResource"
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
@@ -542,11 +557,6 @@ func (in NodeAffinity) OpenAPIModelName() string {
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
-func (in NodeAllocatableResourceClaimStatus) OpenAPIModelName() string {
-	return "io.k8s.api.core.v1.NodeAllocatableResourceClaimStatus"
-}
-
-// OpenAPIModelName returns the OpenAPI model name for this type.
 func (in NodeCondition) OpenAPIModelName() string {
 	return "io.k8s.api.core.v1.NodeCondition"
 }
@@ -574,6 +584,11 @@ func (in NodeFeatures) OpenAPIModelName() string {
 // OpenAPIModelName returns the OpenAPI model name for this type.
 func (in NodeList) OpenAPIModelName() string {
 	return "io.k8s.api.core.v1.NodeList"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodePodPreemptionPolicy) OpenAPIModelName() string {
+	return "io.k8s.api.core.v1.NodePodPreemptionPolicy"
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
@@ -832,11 +847,6 @@ func (in PodStatus) OpenAPIModelName() string {
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
-func (in PodStatusResult) OpenAPIModelName() string {
-	return "io.k8s.api.core.v1.PodStatusResult"
-}
-
-// OpenAPIModelName returns the OpenAPI model name for this type.
 func (in PodTemplate) OpenAPIModelName() string {
 	return "io.k8s.api.core.v1.PodTemplate"
 }
@@ -849,6 +859,11 @@ func (in PodTemplateList) OpenAPIModelName() string {
 // OpenAPIModelName returns the OpenAPI model name for this type.
 func (in PodTemplateSpec) OpenAPIModelName() string {
 	return "io.k8s.api.core.v1.PodTemplateSpec"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in PodVolumeStatus) OpenAPIModelName() string {
+	return "io.k8s.api.core.v1.PodVolumeStatus"
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
@@ -1052,6 +1067,16 @@ func (in SecurityContext) OpenAPIModelName() string {
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
+func (in SecurityProfileOCI) OpenAPIModelName() string {
+	return "io.k8s.api.core.v1.SecurityProfileOCI"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in SecurityProfileOCIBase) OpenAPIModelName() string {
+	return "io.k8s.api.core.v1.SecurityProfileOCIBase"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
 func (in SerializedReference) OpenAPIModelName() string {
 	return "io.k8s.api.core.v1.SerializedReference"
 }
@@ -1174,6 +1199,16 @@ func (in Volume) OpenAPIModelName() string {
 // OpenAPIModelName returns the OpenAPI model name for this type.
 func (in VolumeDevice) OpenAPIModelName() string {
 	return "io.k8s.api.core.v1.VolumeDevice"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in VolumeHealthCondition) OpenAPIModelName() string {
+	return "io.k8s.api.core.v1.VolumeHealthCondition"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in VolumeHealthStatus) OpenAPIModelName() string {
+	return "io.k8s.api.core.v1.VolumeHealthStatus"
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
