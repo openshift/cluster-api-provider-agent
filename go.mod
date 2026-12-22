@@ -19,7 +19,7 @@ require (
 	github.com/openshift/custom-resource-status v1.1.3-0.20220503160415-f2fdb4999d87
 	github.com/openshift/hive/apis v0.0.0-20261217225940-3245d3a0d36b
 	github.com/pkg/errors v0.9.1
-	github.com/sirupsen/logrus v1.9.4
+	github.com/sirupsen/logrus v1.10.2
 	github.com/thoas/go-funk v0.9.3
 	k8s.io/api v0.37.1
 	k8s.io/apimachinery v0.37.1
