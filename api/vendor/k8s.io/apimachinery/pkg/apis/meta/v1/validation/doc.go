@@ -14,11 +14,8 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-// +k8s:deepcopy-gen=package
-// +k8s:protobuf-gen=package
-// +k8s:openapi-gen=true
-// +k8s:openapi-model-package=io.k8s.api.scheduling.v1alpha2
+// +k8s:validation-gen=TypesWithField=TypeMeta
+// +k8s:validation-gen-input=k8s.io/apimachinery/pkg/apis/meta/v1
 
-// +groupName=scheduling.k8s.io
-
-package v1alpha2
+// Package validation holds generated validations for meta/v1 types.
+package validation
