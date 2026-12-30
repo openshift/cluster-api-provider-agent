@@ -105,8 +105,9 @@ func (r *AgentMachineReconciler) Reconcile(ctx context.Context, req ctrl.Request
 		return ctrl.Result{}, err
 	}
 	defer func() {
-		if rerr := patchHelper.Patch(ctx, agentMachine); rerr != nil {
-			log.WithError(err).Errorf("failed patching agentMachine")
+		if patchErr := patchHelper.Patch(ctx, agentMachine); patchErr != nil {
+			log.WithError(patchErr).Error("failed patching agentMachine")
+			rerr = errors.Join(rerr, patchErr)
 		}
 		log.Info("AgentMachine Reconcile ended")
 	}()
@@ -148,9 +149,15 @@ func (r *AgentMachineReconciler) Reconcile(ctx context.Context, req ctrl.Request
 		return ctrl.Result{}, err
 	}
 
-	// If the AgentMachine is ready, we have nothing to do
+	// If the AgentMachine is ready, we have nothing to do unless its conditions disagree.
+	// The patch helper writes the conditions in a separate request from status.ready, so if
+	// that request fails, the AgentMachine is ready but keeps its earlier conditions.
+	// Sync them again from the bound Agent.
 	if agentMachine.Status.Ready {
-		return ctrl.Result{}, nil
+		if agentMachine.Status.AgentRef == nil || conditions.IsTrue(agentMachine, string(clusterv1.ReadyCondition)) {
+			return ctrl.Result{}, nil
+		}
+		return ctrl.Result{}, r.updateStatus(ctx, log, agentMachine, nil)
 	}
 
 	agentCluster, err := r.getAgentCluster(ctx, log, machine)

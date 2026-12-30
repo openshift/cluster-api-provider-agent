@@ -3,6 +3,7 @@ package controllers
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"time"
 
@@ -30,6 +31,7 @@ import (
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	fakeclient "sigs.k8s.io/controller-runtime/pkg/client/fake"
+	"sigs.k8s.io/controller-runtime/pkg/client/interceptor"
 	"sigs.k8s.io/controller-runtime/pkg/controller/controllerutil"
 )
 
@@ -495,6 +497,93 @@ var _ = Describe("agentmachine reconcile", func() {
 		result, err := amr.Reconcile(ctx, newAgentMachineRequest(agentMachine))
 		Expect(err).To(BeNil())
 		Expect(result).To(Equal(ctrl.Result{}))
+	})
+
+	It("syncs the conditions of a ready agentMachine that kept its earlier conditions", func() {
+		agent := newAgent("agent-1", testNamespace, aiv1beta1.AgentSpec{Approved: true,
+			ClusterDeploymentName: &aiv1beta1.ClusterReference{Namespace: testNamespace, Name: "dep"}})
+		agent.Status.Conditions = append(agent.Status.Conditions, v1.Condition{Type: aiv1beta1.ValidatedCondition, Status: "True"})
+		agent.Status.Conditions = append(agent.Status.Conditions, v1.Condition{Type: aiv1beta1.SpecSyncedCondition, Status: "True"})
+		agent.Status.Conditions = append(agent.Status.Conditions, v1.Condition{Type: aiv1beta1.RequirementsMetCondition, Status: "True"})
+		agent.Status.Conditions = append(agent.Status.Conditions, v1.Condition{Type: aiv1beta1.InstalledCondition, Status: "True"})
+		Expect(c.Create(ctx, agent)).To(BeNil())
+
+		agentMachine, _ := newAgentMachine("agentMachine-1", testNamespace, capiproviderv1.AgentMachineSpec{}, ctx, c)
+		agentMachine.Status.Ready = true
+		agentMachine.Status.AgentRef = &capiproviderv1.AgentReference{Namespace: testNamespace, Name: "agent-1"}
+		conditions.Set(agentMachine, metav1.Condition{
+			Type:    string(capiproviderv1.AgentReservedCondition),
+			Status:  metav1.ConditionFalse,
+			Reason:  capiproviderv1.AgentNotYetFoundReason,
+			Message: "no cluster deployment reference on agentCluster agentCluster-1",
+		})
+		for _, conditionType := range []string{
+			string(capiproviderv1.AgentSpecSyncedCondition),
+			string(capiproviderv1.AgentValidatedCondition),
+			string(capiproviderv1.AgentRequirementsMetCondition),
+			string(capiproviderv1.InstalledCondition),
+		} {
+			conditions.Set(agentMachine, metav1.Condition{
+				Type:    conditionType,
+				Status:  metav1.ConditionFalse,
+				Reason:  capiproviderv1.AgentNotYetFoundReason,
+				Message: "Agent not yet reserved",
+			})
+		}
+		Expect(c.Create(ctx, agentMachine)).To(BeNil())
+
+		result, err := amr.Reconcile(ctx, newAgentMachineRequest(agentMachine))
+		Expect(err).To(BeNil())
+		Expect(result).To(Equal(ctrl.Result{}))
+
+		Expect(c.Get(ctx, types.NamespacedName{Namespace: testNamespace, Name: "agentMachine-1"}, agentMachine)).To(BeNil())
+		Expect(agentMachine.Status.Ready).To(BeTrue())
+		for _, conditionType := range []string{
+			string(capiproviderv1.AgentReservedCondition),
+			string(capiproviderv1.AgentSpecSyncedCondition),
+			string(capiproviderv1.AgentValidatedCondition),
+			string(capiproviderv1.AgentRequirementsMetCondition),
+			string(capiproviderv1.InstalledCondition),
+			string(clusterv1.ReadyCondition),
+		} {
+			Expect(conditions.IsTrue(agentMachine, conditionType)).To(BeTrue(), conditionType)
+		}
+	})
+
+	It("does not read the agent of a ready agentMachine whose Ready condition is true", func() {
+		agentMachine, _ := newAgentMachine("agentMachine-1", testNamespace, capiproviderv1.AgentMachineSpec{}, ctx, c)
+		agentMachine.Status.Ready = true
+		agentMachine.Status.AgentRef = &capiproviderv1.AgentReference{Namespace: testNamespace, Name: "missing-agent"}
+		conditions.Set(agentMachine, metav1.Condition{
+			Type:   string(clusterv1.ReadyCondition),
+			Status: metav1.ConditionTrue,
+			Reason: "Ready",
+		})
+		Expect(c.Create(ctx, agentMachine)).To(BeNil())
+
+		result, err := amr.Reconcile(ctx, newAgentMachineRequest(agentMachine))
+		Expect(err).To(BeNil())
+		Expect(result).To(Equal(ctrl.Result{}))
+
+		Expect(c.Get(ctx, types.NamespacedName{Namespace: testNamespace, Name: "agentMachine-1"}, agentMachine)).To(BeNil())
+		Expect(agentMachine.Status.Ready).To(BeTrue())
+	})
+
+	It("returns the error when patching the agentMachine fails", func() {
+		patchErr := errors.New("injected status patch error")
+		c = fakeclient.NewClientBuilder().WithScheme(scheme.Scheme).WithStatusSubresource(&capiproviderv1.AgentMachine{}).
+			WithInterceptorFuncs(interceptor.Funcs{
+				SubResourcePatch: func(_ context.Context, _ client.Client, _ string, _ client.Object, _ client.Patch, _ ...client.SubResourcePatchOption) error {
+					return patchErr
+				},
+			}).Build()
+		amr.Client, amr.AgentClient, amr.APIReader = c, c, c
+
+		agentMachine, _ := newAgentMachine("agentMachine-1", testNamespace, capiproviderv1.AgentMachineSpec{}, ctx, c)
+		Expect(c.Create(ctx, agentMachine)).To(BeNil())
+
+		_, err := amr.Reconcile(ctx, newAgentMachineRequest(agentMachine))
+		Expect(err).To(MatchError(ContainSubstring(patchErr.Error())))
 	})
 
 	It("removes agentmachine finalizer if agent is missing", func() {
